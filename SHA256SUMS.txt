@@ -1,0 +1,16 @@
+5645c12d5592f462473c22e021ea447872a4e90e22976b4d8c3cea1d25cca34b  jdk/OpenJDK25U-jdk-sources_25.0.5.1_2.tar.gz.001
+166e43135cd60cfcb8d70fff4985d5514bf1829032afcb3f3a9a77354783769f  jdk/OpenJDK25U-jdk-sources_25.0.5.1_2.tar.gz.002
+96a394fb45905bd6ca85e2705d0817290c86c5412458ad782fe8fcb61004c40d  jdk/OpenJDK25U-jdk-sources_25.0.5.1_2.tar.gz.003
+03fcc071701dc97a10dde270c8ba505eff5874bc58df1bf110568cd39ea3221f  qt/qt-everywhere-src-6.12.1.tar.xz.001
+1f62f062ebac608bac36a4a03b3f7b790ff760f1153a368e08cca79cbfcbe519  qt/qt-everywhere-src-6.12.1.tar.xz.002
+99918cde9425bccc989a531b6be232207ecab6e6e77fa0d160014098cd6ca95a  qt/qt-everywhere-src-6.12.1.tar.xz.003
+eb948722e5e221cf93af6660b582546e4d362903279a97bc397801b5fa1d85d5  qt/qt-everywhere-src-6.12.1.tar.xz.004
+b6d626f23f32b9e7a3f9b44abcfbd19c0b65140e031c7ecc218a6308fb16f94d  qt/qt-everywhere-src-6.12.1.tar.xz.005
+7bdcd177007de9431fb4360713973d57e588e3d7795e954d2a9ef5c750da168f  qt/qt-everywhere-src-6.12.1.tar.xz.006
+9fbb047d126ea09d51069c8e9957b31a98b0aacdddf82c0bac2825e11a21fd43  qt/qt-everywhere-src-6.12.1.tar.xz.007
+d6e6fcd8b8c0e89110679f951a86c53aa49b8b492481d4b612dc475623cc043e  qt/qt-everywhere-src-6.12.1.tar.xz.008
+91c1c1e1ade9e6e51e836cf0cfc1a9741e7fd103342d59b5e2096faab7e345a8  qt/qt-everywhere-src-6.12.1.tar.xz.009
+0aa1cc6fccad1a3d326c01a793597d2c7cc9c81a9da2c2dd37e5d0bab04f2300  pyside/pyside-setup-everywhere-src-6.12.1.tar.xz
+466f86dcef7de176baafb7b9edd49a3f98bb200274dfb228f635b36b80f6ae1c  jdk/OpenJDK25U-jdk-sources_25.0.5.1_2.tar.gz.json
+4a1bd86c911e882f962e83ab90a16129d5667be574b0d0ad2a602f90b9f249b4  jdk/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip.json
+ce0ac52837f14d82e60b3bc0f3607ec77dde97208bfe93826f73c0b85133380d  jdk/temurin-build-8d9fd6fa96e5066571a13823b07c2934e5958d8b.zip

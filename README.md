@@ -1,129 +1,16 @@
-<p align="center">
-  <img src="app/ui/qt_ui/branding/mark.svg" width="100" alt="RVATrace">
-</p>
+# RVATrace — third-party sources / v1.0.0
 
-<h1 align="center">RVATrace</h1>
-<p align="center"><strong>Сопоставление функций и адресов между версиями DLL</strong></p>
-<p align="center">Windows x64 · GUI и CLI · Ghidra · RVA + SIG · TOML / JSON</p>
-<p align="center">
-  <a href="docs/GETTING_STARTED.md">Быстрый старт</a> ·
-  <a href="docs/README.md">Руководство пользователя</a> ·
-  <a href="developer_docs/README.md">Документация разработчика</a>
-</p>
+This independent branch contains upstream source archives for the Qt and Java dependencies used by RVATrace, plus Temurin build scripts and release metadata. These sources are not needed to run RVATrace. Original licenses and notices are inside the upstream archives. The Qt/PySide6/Shiboken6 LGPL option and the OpenJDK GPLv2 with Classpath Exception apply as specified by their respective upstream licenses.
 
----
+## Download and verify
 
-## О программе
+Download the complete tagged tree: https://github.com/Magila090/RVATrace/tree/third-party-v1.0.0 (available after publication). Or clone `third-party-sources` with `git clone --single-branch --branch third-party-sources https://github.com/Magila090/RVATrace.git`. For the version used by release 1.0.0, use the tag above.
 
-RVATrace помогает переносить известные относительные адреса (RVA) и сигнатуры функций между версиями бинарных файлов Windows. На вход подаются известная DLL, новая DLL и эталонный TOML. Программа использует Ghidra и собственные методы сопоставления, формирует отчёт, а затем позволяет экспортировать проверяемый итоговый план.
+The JDK and Qt files are raw numbered pieces, not separate compressed archives. In 7-Zip File Manager select the `.001` file, then File → Combine files. Keep all pieces together. Extract the resulting original `.tar.gz` or `.tar.xz` if needed. PySide6 is stored as a single original archive. `python verify_sources.py` verifies all three original SHA-256 values without writing combined files. `SHA256SUMS.txt` also lists the SHA-256 of every staged source part, build archive and metadata file.
 
-| Возможность | Описание |
-| --- | --- |
-| Сопоставление функций | Поиск соответствующих функций и адресов с использованием нескольких независимых признаков |
-| Сигнатуры | Подготовка RVA + SIG, проверка уникальности и предупреждения |
-| Интерфейсы | Сопоставление таблиц и методов поддерживаемого формата эталона |
-| Ghidra | Автоматическое использование Headless, Version Tracking и BSim |
-| GUI и CLI | Один и тот же анализ через графический или консольный интерфейс |
-| Переносимый кэш | Повторное использование проектов и инвентарей совместимой сборки Ghidra |
-| Отчёты и экспорт | Просмотр доказательств, диагностика, TOML и сопутствующие JSON-отчёты |
+- OpenJDK 25.0.5.1+2: https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2
+- Temurin build scripts: https://github.com/adoptium/temurin-build/commit/8d9fd6fa96e5066571a13823b07c2934e5958d8b
+- Qt 6.12.1: https://download.qt.io/official_releases/qt/6.12/6.12.1/single/
+- PySide6/Shiboken6 6.12.1: https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
 
-## Как это работает
-
-```mermaid
-flowchart LR
-    A[Известная DLL] --> D[Анализ Ghidra]
-    B[Новая DLL] --> D
-    C[Эталонный TOML] --> E[Сопоставление]
-    D --> E
-    E --> F[Отчёт и проверка]
-    F --> G[Экспорт]
-```
-
-Режим **Одна DLL** сравнивает одну пару бинарных файлов (известный и новый). Режим **Две DLL** последовательно обрабатывает две пары SteamClient и SteamUI. Для каждой пары требуется соответствующий эталон. Поддержка интерфейсов ориентирована на описанный в документации формат `IClient...`, а не на произвольные C++ vtable. Результат сопоставления нужно проверять: ни совпадение RVA, ни сигнатура сами по себе не гарантируют эквивалентность функций.
-
-## Быстрый старт
-
-Готовые сборки предназначены для Windows x64. Python и Qt отдельно не нужны.
-
-| Комплектация | Что входит |
-| --- | --- |
-| **Full** | GUI, CLI, скрипты, документация, Ghidra и совместимый JDK |
-| **Lite** | То же приложение без Ghidra и JDK; укажите свои зависимости |
-| **Кэш (необязательно)** | Отдельный совместимый эталонный кэш, если он доступен для законного распространения |
-
-1. Распакуйте всю готовую программу в доступный для записи каталог. Не отделяйте EXE от `_internal`.
-2. Подготовьте Ghidra и JDK (если они не включены), эталонные DLL и TOML. Следуйте [инструкции первого запуска](docs/GETTING_STARTED.md).
-3. Откройте `RVATrace.exe`, выберите режим и новые DLL, проверьте настройки.
-4. Нажмите «Анализировать». После завершения просмотрите результаты и выполните экспорт.
-
-Для CLI из папки готовой программы:
-
-```bat
-RVATrace-CLI.exe --help
-RVATrace-CLI.exe analyze --help
-RVATrace-CLI.exe batch --help
-```
-
-Примеры реального синтаксиса, конфигураций, JSON-событий и кодов завершения: [CLI_GUIDE.md](docs/CLI_GUIDE.md).
-
-## Локальные зависимости и эталоны
-
-Структура одинакова в исходниках и в готовой программе:
-
-```text
- dependencies/
-   ghidra/             # support/analyzeHeadless.bat
-   jdk/                # bin/java.exe и bin/javac.exe
- reference/
-   dll/                # известные steamclient64.dll и SteamUI.dll
-   toml/
-     client/           # <sha256>.toml
-     ui/               # <sha256>.toml
-     ipc/              # <sha256>.toml (необязательно)
-```
-
-GUI автоматически заполняет локальные пути при чистом запуске или сбросе настроек; существующие настройки имеют приоритет. CLI `batch` также умеет подбирать локальные эталоны, когда оба явных пути пары не заданы. Папки не означают, что бинарные файлы уже включены: RVATrace не скачивает Ghidra, JDK и эталоны автоматически. Можно использовать внешнюю установку Ghidra и вручную выбрать свои файлы. Подробности — [быстрый старт](docs/GETTING_STARTED.md).
-
-## Запуск исходников и сборка
-
-### Получение исходников
-
-Рекомендуется клонировать только основную ветку `main`, чтобы не скачивать историю отдельной ветки `third-party-sources` с объёмными исходниками сторонних библиотек:
-
-```bash
-git clone --single-branch --branch main https://github.com/Magila090/RVATrace.git
-```
-
-Адрес относится к планируемому репозиторию Magila090/RVATrace; команда заработает после его создания и загрузки ветки `main`. Если Git не установлен, можно открыть ветку `main` на GitHub и выбрать **Code → Download ZIP**. Для запуска готовой программы клонировать репозиторий не требуется.
-
-### Запуск и сборка
-
-Требуется Windows x64 и Python 3.11 или новее. Для первого запуска GUI или сборки требуется установка Python-зависимостей (BAT создаёт отдельное виртуальное окружение).
-
-```bat
-run_qt.bat
-run_cli.bat --help
-build.bat
-```
-
-`build.bat` создаёт два EXE в `dist/RVATrace/` с общей папкой `_internal` и пользовательской документацией. Содержимое `dependencies/ghidra`, `dependencies/jdk` и эталонных каталогов `reference/` копируется из исходников, если оно имеется; иначе создаются пустые папки. Кэш добавляется вручную. Перед публикацией проверьте права на все включённые файлы. Старый готовый каталог не перезаписывается.
-
-Тесты и синтетические тестовые примеры находятся в основной ветке вместе с кодом. В готовую сборку EXE они не включаются.
-
-Тесты и вспомогательные файлы разработчика находятся в `development/` и не включаются в готовую программу.
-
-Подробнее: [сборка](developer_docs/BUILD_GUIDE.md), [архитектура](developer_docs/ARCHITECTURE.md), [карта исходников](developer_docs/SOURCE_MAP.md), [тестирование](developer_docs/TESTING.md).
-
-## Документация
-
-| Пользователю | Разработчику |
-| --- | --- |
-| [Работа с GUI](docs/USER_GUIDE.md) | [Архитектура](developer_docs/ARCHITECTURE.md) |
-| [Настройки](docs/SETTINGS.md) и [алгоритмы](docs/ALGORITHMS.md) | [Карта кода](developer_docs/SOURCE_MAP.md) |
-| [Входные файлы](docs/INPUT_FORMATS.md) и [результаты](docs/RESULTS.md) | [Сборка](developer_docs/BUILD_GUIDE.md) |
-| [CLI](docs/CLI_GUIDE.md) и [кэш](docs/CACHE.md) | [Тестирование](developer_docs/TESTING.md) |
-| [Диагностика](docs/DIAGNOSTICS.md) и [решение проблем](docs/TROUBLESHOOTING.md) | [Правила разработки](developer_docs/DEVELOPMENT_GUIDE.md) |
-
-## Сторонние компоненты
-
-RVATrace использует [Ghidra](https://github.com/NationalSecurityAgency/ghidra), совместимый JDK (например, [Eclipse Temurin](https://adoptium.net/)), Python, PySide6 и PyInstaller. Сохраняйте лицензии и уведомления компонентов. Используйте и распространяйте только те эталоны, DLL и кэш, на которые у вас есть необходимые права. Публичный доступ к исходному коду сам по себе не предоставляет лицензию на его повторное распространение. Подробнее: [THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
+These are the identified upstream source materials. Before a binary release, verify correspondence with the actual binary builds, including required build scripts, modifications and any additional sources. If supplementary materials are required, add them before tagging the source tree. No assertion of legal compliance is made by this README.

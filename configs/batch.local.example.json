@@ -1,9 +1,0 @@
-{
-  "command": "batch",
-  "client_target": "../new/steamclient64.dll",
-  "ui_target": "../new/SteamUI.dll",
-  "cache": "../analysis_cache",
-  "output": "../results_batch",
-  "export": "both",
-  "overwrite": false
-}
