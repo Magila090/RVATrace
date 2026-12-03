@@ -1,0 +1,6 @@
+{
+  "schema": "dll_analyzer_ground_truth_v1",
+  "cases": [
+    {"section": "EXAMPLE_SECTION_ID", "target_rvas": ["0x1234"]}
+  ]
+}

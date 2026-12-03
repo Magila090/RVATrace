@@ -1,0 +1,3 @@
+# Qt / PySide6 / Shiboken6 6.12.1 — notices
+
+Original documents from the Qt 6.12.1 and PySide6 6.12.1 source distributions and installed wheel metadata are preserved under `source/` and `installed/`. `NOTICES_INDEX.txt` indexes original attribution metadata. The collection intentionally includes unused components as well. The wheel metadata declares LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only; commercial license texts are preserved as upstream material, not asserted as a commercial license grant. RVATrace uses the LGPL option where applicable. These materials do not establish completeness of binary notices or corresponding build materials. See `../../THIRD_PARTY_SOURCES.md` and the final release checklist in the source repository.
