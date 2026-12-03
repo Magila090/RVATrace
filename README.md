@@ -127,3 +127,9 @@ build.bat
 ## Сторонние компоненты
 
 RVATrace использует [Ghidra](https://github.com/NationalSecurityAgency/ghidra), совместимый JDK (например, [Eclipse Temurin](https://adoptium.net/)), Python, PySide6 и PyInstaller. Сохраняйте лицензии и уведомления компонентов. Используйте и распространяйте только те эталоны, DLL и кэш, на которые у вас есть необходимые права. Публичный доступ к исходному коду сам по себе не предоставляет лицензию на его повторное распространение. Подробнее: [THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
+
+## Лицензия
+
+RVATrace распространяется под лицензией [GNU GPL v3.0](LICENSE).
+
+Сторонние компоненты распространяются на условиях собственных лицензий. Подробнее: [THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
